@@ -105,3 +105,34 @@ This repository ships with authored tests in **Not Run** state and hypothetical 
 
 ## CV Project Description
 **End-to-End E-Commerce Quality Assurance Project** — Designed 130 test cases and an RTM across authentication, catalog, cart, checkout, API, and database workflows; created Postman API assertions and PostgreSQL validation queries; automated critical UI journeys with Playwright/TypeScript using Page Object Model and cross-browser CI through GitHub Actions.
+
+
+## Architecture at a Glance
+
+```mermaid
+flowchart LR
+    Req[35 requirements] --> Trace[Traceability matrix]
+    Trace --> Manual[130 manual / API / DB test cases]
+    Trace --> Auto[Playwright TypeScript suite<br/>UI + API]
+    Auto --> UI[SauceDemo web UI]
+    Auto --> API[DummyJSON Products/Carts API]
+    Auto --> CI[GitHub Actions CI]
+    CI --> Reports[HTML report, traces,<br/>screenshots, video]
+```
+
+## Why This Project
+
+QA portfolios often show only automated scripts or only manual documents. This project connects the whole chain — requirements → traceability → manual/API/database cases → Playwright automation → CI evidence — against two separate public demo targets, honestly labelled as such rather than pretending to test a private production store.
+
+## Current Status
+
+- ✅ Test design complete: 130 cases, RTM, Postman collection, PostgreSQL validation queries, Playwright Page Object Model suite, CI workflow
+- 🚧 Still in progress: authored tests ship in **Not Run** state (see the integrity note above) — executing the suite and recording real results is the next step; defect examples are hypothetical templates, not live findings
+- ℹ️ Portfolio project against public demo systems; no production e-commerce system was tested
+
+## Roadmap
+
+1. Execute the full suite, publish real pass/fail results, and replace template defects with observed ones.
+2. Contract/schema validation for API responses.
+3. Accessibility checks (axe) in the UI suite.
+4. Scheduled CI runs with pass-rate and flakiness trend reporting.
